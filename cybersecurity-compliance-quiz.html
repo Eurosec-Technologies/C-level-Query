@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Compliance Readiness Quiz | NIS 2 & ISO 27001</title>
+<style>
+  :root {
+    --primary: #0a2540;
+    --accent: #00c4cc;
+    --accent2: #1e88e5;
+    --success: #00c853;
+    --warning: #ff9800;
+    --danger: #f44336;
+    --light: #f4f7fb;
+    --card: #ffffff;
+    --text: #1a1a2e;
+    --muted: #607d8b;
+    --border: #e0e7ef;
+    --nis2: #1e88e5;
+    --iso: #00897b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #0a2540 0%, #1a3a5c 50%, #0d3b6e 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .quiz-wrapper {
+    width: 100%;
+    max-width: 780px;
+  }
+
+  /* ── HEADER ── */
+  .quiz-header {
+    text-align: center;
+    padding: 32px 24px 24px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 20px 20px 0 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .brand-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,196,204,0.15);
+    border: 1px solid rgba(0,196,204,0.3);
+    border-radius: 30px;
+    padding: 6px 16px;
+    margin-bottom: 16px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .quiz-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+
+  .quiz-header p {
+    color: rgba(255,255,255,0.65);
+    font-size: 15px;
+    max-width: 560px;
+    margin: 0 auto 16px;
+    line-height: 1.6;
+  }
+
+  .tag-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  .tag-nis2 { background: rgba(30,136,229,0.2); color: #64b5f6; border: 1px solid rgba(30,136,229,0.3); }
+  .tag-iso  { background: rgba(0,137,123,0.2); color: #4db6ac; border: 1px solid rgba(0,137,123,0.3); }
+  .tag-time { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.12); }
+
+  /* ── CARD ── */
+  .quiz-card {
+    background: var(--card);
+    border-radius: 0 0 20px 20px;
+    padding: 36px 40px;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.4);
+  }
+
+  /* ── PROGRESS ── */
+  .progress-section {
+    margin-bottom: 28px;
+  }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .progress-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .progress-count {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .progress-bar-bg {
+    height: 6px;
+    background: var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--nis2), var(--accent));
+    border-radius: 10px;
+    transition: width 0.4s ease;
+  }
+
+  /* ── SECTION INDICATOR ── */
+  .section-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .section-pill.nis2 { background: rgba(30,136,229,0.1); color: var(--nis2); }
+  .section-pill.iso  { background: rgba(0,137,123,0.1); color: var(--iso); }
+  .section-pill::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+  /* ── QUESTION ── */
+  .question-number {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+
+  .question-text {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.45;
+    margin-bottom: 24px;
+  }
+
+  /* ── OPTIONS ── */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .option-btn {
+    width: 100%;
+    text-align: left;
+    background: var(--light);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 15px;
+    font-family: inherit;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .option-btn:hover {
+    border-color: var(--accent2);
+    background: #f0f7ff;
+    transform: translateX(2px);
+  }
+
+  .option-btn.selected {
+    border-color: var(--accent2);
+    background: #e8f4fd;
+    font-weight: 600;
+  }
+
+  .option-letter {
+    min-width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--border);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: all 0.2s;
+  }
+
+  .option-btn.selected .option-letter {
+    background: var(--accent2);
+    color: white;
+  }
+
+  /* ── NAVIGATION ── */
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .btn {
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent2), #1565c0);
+    color: white;
+    box-shadow: 0 4px 16px rgba(30,136,229,0.35);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(30,136,229,0.45);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    border: 2px solid var(--border);
+  }
+
+  .btn-ghost:hover { background: var(--light); color: var(--text); }
+
+  /* ── TIMER ── */
+  .timer-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .timer-icon { font-size: 16px; }
+
+  /* ── START SCREEN ── */
+  .start-screen { text-align: center; padding: 10px 0; }
+
+  .start-screen h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+
+  .start-screen p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 560px;
+    margin: 0 auto 24px;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 24px 0 32px;
+  }
+
+  .info-tile {
+    background: var(--light);
+    border-radius: 12px;
+    padding: 18px 14px;
+    text-align: center;
+  }
+
+  .info-tile .tile-icon { font-size: 28px; margin-bottom: 8px; }
+  .info-tile .tile-value { font-size: 22px; font-weight: 800; color: var(--text); }
+  .info-tile .tile-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .audience-chips {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+
+  .chip {
+    background: rgba(30,136,229,0.08);
+    color: var(--accent2);
+    border: 1px solid rgba(30,136,229,0.2);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .btn-start {
+    background: linear-gradient(135deg, #0a2540, #1e3a5f);
+    color: white;
+    padding: 16px 48px;
+    font-size: 16px;
+    border-radius: 12px;
+    box-shadow: 0 6px 24px rgba(10,37,64,0.3);
+  }
+
+  .btn-start:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(10,37,64,0.4);
+  }
+
+  /* ── RESULTS ── */
+  .results-screen { display: none; }
+
+  .results-header {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .results-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    margin: 0 auto 16px;
+  }
+
+  .results-header h2 {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .results-header p {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* Score gauges */
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .score-card {
+    background: var(--light);
+    border-radius: 14px;
+    padding: 20px 16px;
+    text-align: center;
+    border: 2px solid var(--border);
+  }
+
+  .score-card.total-card {
+    border-color: var(--accent2);
+    background: linear-gradient(135deg, #e8f4fd, #f0f7ff);
+  }
+
+  .score-card .score-val {
+    font-size: 36px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .score-card .score-max {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .score-card .score-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .score-bar-wrap {
+    height: 6px;
+    background: var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 10px;
+  }
+
+  .score-bar-inner {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 1s ease;
+  }
+
+  /* Risk level */
+  .risk-banner {
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .risk-icon-big { font-size: 32px; flex-shrink: 0; margin-top: 2px; }
+
+  .risk-text h3 {
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  .risk-text p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* Gap findings */
+  .gap-section {
+    margin-bottom: 24px;
+  }
+
+  .gap-section h3 {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .gap-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .gap-item {
+    background: var(--light);
+    border-left: 4px solid;
+    border-radius: 0 10px 10px 0;
+    padding: 10px 16px;
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* CTA */
+  .cta-box {
+    background: linear-gradient(135deg, var(--primary), #1e3a5f);
+    border-radius: 16px;
+    padding: 28px;
+    text-align: center;
+    color: white;
+    margin-bottom: 16px;
+  }
+
+  .cta-box h3 {
+    font-size: 19px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .cta-box p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  .btn-cta {
+    background: linear-gradient(135deg, var(--accent), #00a8af);
+    color: var(--primary);
+    font-weight: 800;
+    padding: 14px 36px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: inherit;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(0,196,204,0.4);
+  }
+
+  .btn-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 28px rgba(0,196,204,0.5);
+  }
+
+  .retake-link {
+    text-align: center;
+    margin-top: 12px;
+  }
+
+  .retake-link button {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: underline;
+    font-family: inherit;
+  }
+
+  /* Hidden */
+  .hidden { display: none !important; }
+
+  @media (max-width: 600px) {
+    .quiz-card { padding: 24px 20px; }
+    .quiz-header { padding: 24px 20px 18px; }
+    .quiz-header h1 { font-size: 22px; }
+    .question-text { font-size: 16px; }
+    .info-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .score-grid { grid-template-columns: 1fr; }
+    .info-tile .tile-value { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="quiz-wrapper">
+
+  <!-- HEADER (always visible) -->
+  <div class="quiz-header">
+    <div class="brand-badge">🛡️ Cybersecurity Compliance Assessment</div>
+    <h1>Are You Ready for NIS 2 & ISO 27001?</h1>
+    <p>A 5-minute diagnostic for CISOs, CTOs, CIOs & Decision Makers to benchmark your organisation's compliance posture.</p>
+    <div class="tag-row">
+      <span class="tag tag-nis2">⚡ NIS 2 Directive (EU)</span>
+      <span class="tag tag-iso">🔒 ISO 27001:2022</span>
+      <span class="tag tag-time">⏱ ~5 Minutes</span>
+    </div>
+  </div>
+
+  <!-- CARD -->
+  <div class="quiz-card">
+
+    <!-- ══ START SCREEN ══ -->
+    <div class="start-screen" id="startScreen">
+      <h2>Benchmark Your Compliance Readiness</h2>
+      <p>Answer 20 scenario-based questions about your current cybersecurity environment. You'll receive an instant gap analysis showing exactly where your organisation stands — and what to prioritise.</p>
+
+      <div class="info-grid">
+        <div class="info-tile">
+          <div class="tile-icon">📋</div>
+          <div class="tile-value">20</div>
+          <div class="tile-label">Questions</div>
+        </div>
+        <div class="info-tile">
+          <div class="tile-icon">⏱</div>
+          <div class="tile-value">~5</div>
+          <div class="tile-label">Minutes</div>
+        </div>
+        <div class="info-tile">
+          <div class="tile-icon">📊</div>
+          <div class="tile-value">Free</div>
+          <div class="tile-label">Assessment</div>
+        </div>
+      </div>
+
+      <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">Designed for:</p>
+      <div class="audience-chips">
+        <span class="chip">CIO</span>
+        <span class="chip">CTO</span>
+        <span class="chip">CISO</span>
+        <span class="chip">IT Director</span>
+        <span class="chip">Risk Manager</span>
+        <span class="chip">Compliance Lead</span>
+      </div>
+
+      <button class="btn btn-start" onclick="startQuiz()">Start Free Assessment →</button>
+    </div>
+
+    <!-- ══ QUIZ SCREEN ══ -->
+    <div id="quizScreen" class="hidden">
+      <!-- Progress -->
+      <div class="progress-section">
+        <div class="progress-meta">
+          <span class="progress-label" id="sectionLabel">Section 1: NIS 2 Compliance</span>
+          <span class="progress-count" id="progressCount">1 / 20</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressBar" style="width:5%"></div>
+        </div>
+      </div>
+
+      <!-- Section pill -->
+      <div class="section-pill nis2" id="sectionPill">NIS 2 Directive</div>
+
+      <!-- Question -->
+      <div class="question-number" id="questionNumber">Question 1</div>
+      <div class="question-text" id="questionText"></div>
+
+      <!-- Options -->
+      <div class="options-list" id="optionsList"></div>
+
+      <!-- Nav -->
+      <div class="nav-row">
+        <button class="btn btn-ghost" id="prevBtn" onclick="prevQuestion()" disabled>← Back</button>
+        <div class="timer-badge">
+          <span class="timer-icon">⏱</span>
+          <span id="timerDisplay">5:00</span>
+        </div>
+        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>Next →</button>
+      </div>
+    </div>
+
+    <!-- ══ RESULTS SCREEN ══ -->
+    <div id="resultsScreen" class="hidden results-screen">
+
+      <div class="results-header" id="resultsHeader"></div>
+
+      <div class="score-grid" id="scoreGrid"></div>
+
+      <div id="riskBanner"></div>
+
+      <div class="gap-section" id="gapSection"></div>
+
+      <div class="cta-box">
+        <h3>Get Your Full Compliance Roadmap — Free</h3>
+        <p>Our experts will review your results and provide a detailed, actionable NIS 2 & ISO 27001 gap assessment tailored to your sector and organisation size.</p>
+        <button class="btn-cta" onclick="handleCTA()">Book a Free 30-Min Consultation →</button>
+      </div>
+
+      <div class="retake-link">
+        <button onclick="retakeQuiz()">↺ Retake the Assessment</button>
+      </div>
+    </div>
+
+  </div><!-- /.quiz-card -->
+</div><!-- /.quiz-wrapper -->
+
+<script>
+// ═══════════════════════════════════════════════════
+// QUESTIONS DATA
+// ═══════════════════════════════════════════════════
+const questions = [
+
+  // ── SECTION 1: NIS 2 (Q1–Q10) ──
+
+  {
+    section: 'nis2',
+    sectionLabel: 'Section 1: NIS 2 Compliance',
+    sectionName: 'NIS 2 Directive',
+    text: 'Does your organisation operate in — or supply directly to — sectors covered by the EU NIS 2 Directive (e.g., Energy, Transport, Healthcare, Banking, Digital Infrastructure, Water, Public Administration)?',
+    options: [
+      { letter: 'A', text: 'Yes — we operate in one or more NIS 2-covered sectors and are aware of our classification (Essential or Important Entity).', score: 4 },
+      { letter: 'B', text: 'Yes — but we are unsure whether we are classified as an Essential or Important Entity under NIS 2.', score: 2 },
+      { letter: 'C', text: 'We primarily supply to organisations in NIS 2 sectors but have not assessed our own obligations.', score: 2 },
+      { letter: 'D', text: 'We are not aware of NIS 2 scope or whether it applies to our organisation.', score: 1 }
+    ]
+  },
+
+  {
+    section: 'nis2',
+    sectionLabel: 'Section 1: NIS 2 Compliance',
+    sectionName: 'NIS 2 Directive',
+    text: 'Does your organisation have a formally documented cybersecurity risk management framework aligned to NIS 2 requirements?',
+    options: [
+      { letter: 'A', text: 'Yes — a fully documented framework, regularly reviewed and approved by senior leadership.', score: 4 },
+      { letter: 'B', text: 'Partially — some risk management processes exist but they are not comprehensive or formally documented.', score: 3 },
+      { letter: 'C', text: 'We have ad-hoc risk management activities but no structured framework.', score: 2 },
+      { letter: 'D', text: 'No formal cybersecurity risk management framework exists.', score: 1 }
+    ]
+  },
+
+  {
+    section: 'nis2',
+    sectionLabel: 'Section 1: NIS 2 Compliance',
+    sectionName: 'NIS 2 Directive',
+    text: 'How does your organisation currently manage significant cybersecurity incident reporting to national authorities?',
+    options: [
+      { letter: 'A', text: 'We have a defined process: early warning within 24 hours, full notification within 72 hours, and final report within one month — as required by NIS 2.', score: 4 },
+      { letter: 'B', text: 'We report significant incidents but without formally defined timelines or templates.', score: 3 },
+      { letter: 'C', text: 'We report major incidents occasionally, but we have no documented reporting process.', score: 2 },
+      { letter: 'D', text: 'We have no incident reporting process in place.', score: 1 }
+    ]
+  },
+
+  {
+    section: 'nis2',
+    sectionLabel: 'Section 1: NIS 2 Compliance',
+    sectionName: 'NIS 2 Directive',
+    text: 'Has your organisation conducted a supply chain cybersecurity risk assessment within the last 12 months?',
+    options: [
+      { letter: 'A', text: 'Yes — all critical and high-risk suppliers are assessed regularly with documented findings and remediation tracking.', score: 4 },
+      { letter: 'B', text: 'We assess some suppliers but coverage is inconsistent — not all critical suppliers are included.', score: 3 },
+      { letter: 'C', text: 'We conducted assessments in the past but they are not current or regularly repeated.', score: 2 },
+      { letter: 'D', text: 'We have never formally assessed third-party or supply chain cybersecurity risks.', score: 1 }
+    ]
+  },
+
+  {
+    section: 'nis2',
+    sectionLabel: 'Section 1: NIS 2 Compliance',
+    sectionName: 'NIS 2 Directive',
+    text: 'Under NIS 2, senior management bear personal accountability for cybersecurity governance. How involved is your board/C-suite in cybersecurity oversight?',
+    options: [
+      { letter: 'A', text: 'Board receives formal quarterly cybersecurity risk briefings; executives have approved the cybersecurity strategy and policies.', score: 4 },
+      { letter: 'B', text: 'Senior management is involved occasionally but cybersecurity is primarily managed at IT/operations level.', score: 3 },
+      { letter: 'C', text: 'Leadership is engaged only after a major incident or regulatory pressure.', score: 2 },
+      { letter: 'D', text: 'Cybersecurity is not considered a board-level matter in our organisation.', score: 1 }
+    ]
+  },
+
+  {
+    section: 'nis2',
+    sectionLabel: 'Section 1: NIS 2 Compliance',
+    sectionName: 'NIS 2 Directive',
+    text: 'Does your organisation have a tested Business Continuity and Disaster Recovery (BC/DR) plan that covers cybersecurity scenarios?',
+    options: [
+      { letter: 'A', text: 'Yes — a comprehensive BC/DR plan exists and has been tested (including cyber-specific scenarios) within the last 12 months.', score: 4 },
+      { letter: 'B', text: 'A plan exists but cyber-specific scenarios are not fully covered, or the last test was more than 12 months ago.', score: 3 },
+      { letter: 'C', text: 'We have a basic continuity plan but it has never been formally tested.', score: 2 },
+      { letter: 'D', text: 'No Business Continuity or Disaster Recovery plan exists.', score: 1 }
+    ]
+  },
+
+  {
+    section: 'nis2',
+    sectionLabel: 'Section 1: NIS 2 Compliance',
+    sectionName: 'NIS 2 Directive',
+    text: 'What is the current state of Multi-Factor Authentication (MFA) deployment across your organisation's systems and remote access?',
+    options: [
+      { letter: 'A', text: 'MFA is enforced organisation-wide: all remote access, privileged accounts, email, and critical business applications.', score: 4 },
+      { letter: 'B', text: 'MFA is deployed for privileged/admin accounts and remote access but not fully rolled out to all users and applications.', score: 3 },
+      { letter: 'C', text: 'MFA is available for some systems but adoption is inconsistent and not enforced.', score: 2 },
+      { letter: 'D', text: 'MFA has not been implemented.', score: 1 }
+    ]
+  },
+
+  {
+    section: 'nis2',
+    sectionLabel: 'Section 1: NIS 2 Compliance',
+    sectionName: 'NIS 2 Directive',
+    text: 'Does your organisation have a formal vulnerability management program covering regular scanning, risk-based prioritisation, and timely patching?',
+    options: [
+      { letter: 'A', text: 'Yes — automated scanning runs regularly, findings are risk-prioritised, and critical patches are applied within defined SLAs.', score: 4 },
+      { letter: 'B', text: 'We scan periodically and patch critical vulnerabilities, but the process is not fully documented or consistently followed.', score: 3 },
+      { letter: 'C', text: 'We apply patches reactively — mainly when high-profile vulnerabilities are publicised.', score: 2 },
+      { letter: 'D', text: 'No formal vulnerability management or patching program exists.', score: 1 }
+    ]
+  },
+
+  {
+    section: 'nis2',
+    sectionLabel: 'Section 1: NIS 2 Compliance',
+    sectionName: 'NIS 2 Directive',
+    text: 'Does your organisation enforce cryptographic controls (encryption) to protect data at rest and in transit?',
+    options: [
+      { letter: 'A', text: 'A formal encryption policy is in place and enforced: all sensitive data is encrypted at rest and in transit across systems.', score: 4 },
+      { letter: 'B', text: 'Encryption is used for some systems but there is no comprehensive policy or full coverage.', score: 3 },
+      { letter: 'C', text: 'Encryption is applied only to specific systems (e.g., email) but not consistently across the organisation.', score: 2 },
+      { letter: 'D', text: 'No formal encryption or data protection controls are in place.', score: 1 }
+    ]
+  },
+
+  {
+    section: 'nis2',
+    sectionLabel: 'Section 1: NIS 2 Compliance',
+    sectionName: 'NIS 2 Directive',
+    text: 'Does your organisation run regular cybersecurity awareness training and human risk management programs for all employees?',
+    options: [
+      { letter: 'A', text: 'Mandatory annual training plus regular phishing simulations and role-specific awareness for all staff — outcomes tracked and reported.', score: 4 },
+      { letter: 'B', text: 'Annual cybersecurity training is provided to most staff, but phishing simulations and role-based training are limited.', score: 3 },
+      { letter: 'C', text: 'Training is available but not mandatory; uptake is low and not measured.', score: 2 },
+      { letter: 'D', text: 'No formal cybersecurity awareness or training program exists.', score: 1 }
+    ]
+  },
+
+  // ── SECTION 2: ISO 27001 (Q11–Q20) ──
+
+  {
+    section: 'iso',
+    sectionLabel: 'Section 2: ISO 27001 Readiness',
+    sectionName: 'ISO 27001:2022',
+    text: 'What is the current status of an Information Security Management System (ISMS) in your organisation?',
+    options: [
+      { letter: 'A', text: 'We are certified to ISO 27001:2022 (or currently in surveillance/recertification cycle).', score: 4 },
+      { letter: 'B', text: 'We are actively implementing an ISMS and targeting ISO 27001 certification within 12 months.', score: 3 },
+      { letter: 'C', text: 'We have some elements of an ISMS (policies, risk register) but no formal programme.', score: 2 },
+      { letter: 'D', text: 'No ISMS or structured information security programme is in place.', score: 1 }
+    ]
+  },
+
+  {
+    section: 'iso',
+    sectionLabel: 'Section 2: ISO 27001 Readiness',
+    sectionName: 'ISO 27001:2022',
+    text: 'Has your organisation conducted a formal information security risk assessment covering all key information assets?',
+    options: [
+      { letter: 'A', text: 'Yes — a documented risk assessment is conducted at least annually, with a risk register maintained and reviewed by leadership.', score: 4 },
+      { letter: 'B', text: 'Risk assessments are conducted but irregularly, and the risk register is not consistently maintained.', score: 3 },
+      { letter: 'C', text: 'We have conducted a risk assessment previously but it is outdated and not actively maintained.', score: 2 },
+      { letter: 'D', text: 'No formal information security risk assessment has been conducted.', score: 1 }
+    ]
+  },
+
+  {
+    section: 'iso',
+    sectionLabel: 'Section 2: ISO 27001 Readiness',
+    sectionName: 'ISO 27001:2022',
+    text: 'Does your organisation maintain a formal information asset inventory with defined classification levels (e.g., Public, Internal, Confidential, Restricted)?',
+    options: [
+      { letter: 'A', text: 'Yes — a comprehensive, up-to-date asset inventory exists with classification, ownership, and handling requirements defined for all key assets.', score: 4 },
+      { letter: 'B', text: 'An inventory exists but it is incomplete, lacks classification detail, or is not regularly reviewed.', score: 3 },
+      { letter: 'C', text: 'Some assets are tracked informally but there is no systematic inventory or classification scheme.', score: 2 },
+      { letter: 'D', text: 'No asset inventory or information classification process is in place.', score: 1 }
+    ]
+  },
+
+  {
+    section: 'iso',
+    sectionLabel: 'Section 2: ISO 27001 Readiness',
+    sectionName: 'ISO 27001:2022',
+    text: 'How does your organisation manage logical access control — ensuring the right people have access to the right systems?',
+    options: [
+      { letter: 'A', text: 'Role-Based Access Control (RBAC) with the principle of least privilege; access is reviewed quarterly; joiners/movers/leavers process is automated.', score: 4 },
+      { letter: 'B', text: 'Access controls are in place and reviewed, but reviews are infrequent or leaver de-provisioning is not always timely.', score: 3 },
+      { letter: 'C', text: 'Basic access controls exist but there is limited visibility or control — access is not regularly reviewed.', score: 2 },
+      { letter: 'D', text: 'Access management is largely informal with no structured control or review process.', score: 1 }
+    ]
+  },
+
+  {
+    section: 'iso',
+    sectionLabel: 'Section 2: ISO 27001 Readiness',
+    sectionName: 'ISO 27001:2022',
+    text: 'Does your organisation have formal contractual security requirements for suppliers and third-party service providers?',
+    options: [
+      { letter: 'A', text: 'Yes — all supplier contracts include information security clauses; critical suppliers undergo regular assessments and right-to-audit provisions.', score: 4 },
+      { letter: 'B', text: 'Security requirements exist in some contracts but are not consistently applied to all suppliers.', score: 3 },
+      { letter: 'C', text: 'We rely on supplier self-attestation (e.g., questionnaires) without formal contractual obligations.', score: 2 },
+      { letter: 'D', text: 'No supplier security requirements or third-party risk processes are in place.', score: 1 }
+    ]
+  },
+
+  {
+    section: 'iso',
+    sectionLabel: 'Section 2: ISO 27001 Readiness',
+    sectionName: 'ISO 27001:2022',
+    text: 'What is the state of your organisation's security monitoring and threat detection capabilities?',
+    options: [
+      { letter: 'A', text: 'We operate a 24/7 Security Operations Centre (SOC) with SIEM, real-time alerting, and active threat hunting.', score: 4 },
+      { letter: 'B', text: 'We have some monitoring capabilities (e.g., SIEM or log management) but coverage is not continuous or fully integrated.', score: 3 },
+      { letter: 'C', text: 'Basic system and network logging is in place but reviewed only periodically — no active alerting.', score: 2 },
+      { letter: 'D', text: 'No active security monitoring or threat detection capability is in place.', score: 1 }
+    ]
+  },
+
+  {
+    section: 'iso',
+    sectionLabel: 'Section 2: ISO 27001 Readiness',
+    sectionName: 'ISO 27001:2022',
+    text: 'Does your organisation conduct regular internal information security audits and management reviews?',
+    options: [
+      { letter: 'A', text: 'Formal internal audits are conducted at least annually; findings are tracked to closure and reviewed by senior management.', score: 4 },
+      { letter: 'B', text: 'Internal reviews occur but are ad-hoc, findings are not always formally tracked or closed.', score: 3 },
+      { letter: 'C', text: 'Only external audits (e.g., pen tests, compliance reviews) have been conducted — no internal audit programme.', score: 2 },
+      { letter: 'D', text: 'No internal or external information security audits have been conducted.', score: 1 }
+    ]
+  },
+
+  {
+    section: 'iso',
+    sectionLabel: 'Section 2: ISO 27001 Readiness',
+    sectionName: 'ISO 27001:2022',
+    text: 'Does your organisation have physical and environmental security controls for facilities that house critical IT infrastructure?',
+    options: [
+      { letter: 'A', text: 'Formal physical security controls: access card systems, CCTV, environmental monitoring, clean desk policy — regularly reviewed.', score: 4 },
+      { letter: 'B', text: 'Basic physical controls (locked server rooms, visitor sign-in) but no formal policy or regular review.', score: 3 },
+      { letter: 'C', text: 'Physical security is informally managed — some controls exist but there is no documented approach.', score: 2 },
+      { letter: 'D', text: 'Physical security of IT assets has not been formally addressed.', score: 1 }
+    ]
+  },
+
+  {
+    section: 'iso',
+    sectionLabel: 'Section 2: ISO 27001 Readiness',
+    sectionName: 'ISO 27001:2022',
+    text: 'Does your organisation have a formally documented and tested Information Security Incident Management process?',
+    options: [
+      { letter: 'A', text: 'Yes — a documented incident response plan exists with defined roles, escalation paths, and is exercised (tabletop or live drill) at least annually.', score: 4 },
+      { letter: 'B', text: 'An incident response process exists but roles may be unclear and it has not been formally tested.', score: 3 },
+      { letter: 'C', text: 'Incidents are handled reactively without a defined or documented process.', score: 2 },
+      { letter: 'D', text: 'No incident management process or plan exists.', score: 1 }
+    ]
+  },
+
+  {
+    section: 'iso',
+    sectionLabel: 'Section 2: ISO 27001 Readiness',
+    sectionName: 'ISO 27001:2022',
+    text: 'How comprehensive and current are your organisation's information security policies and procedures?',
+    options: [
+      { letter: 'A', text: 'A full suite of ISO 27001-aligned policies exists, reviewed and approved within the last 12 months, and communicated to all relevant staff.', score: 4 },
+      { letter: 'B', text: 'Policies exist but some are outdated (>12 months), cover gaps, or have not been formally communicated.', score: 3 },
+      { letter: 'C', text: 'A few key policies exist (e.g., acceptable use, password policy) but coverage is incomplete.', score: 2 },
+      { letter: 'D', text: 'No formal information security policies or procedures are documented.', score: 1 }
+    ]
+  }
+];
+
+// ═══════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════
+let currentQ = 0;
+let answers  = new Array(questions.length).fill(null);
+let timer    = null;
+let timeLeft = 300; // 5 min
+
+// ═══════════════════════════════════════════════════
+// TIMER
+// ═══════════════════════════════════════════════════
+function startTimer() {
+  timer = setInterval(() => {
+    timeLeft--;
+    const m = Math.floor(timeLeft / 60).toString().padStart(2,'0');
+    const s = (timeLeft % 60).toString().padStart(2,'0');
+    document.getElementById('timerDisplay').textContent = m + ':' + s;
+    if (timeLeft <= 0) {
+      clearInterval(timer);
+      showResults();
+    }
+  }, 1000);
+}
+
+// ═══════════════════════════════════════════════════
+// START
+// ═══════════════════════════════════════════════════
+function startQuiz() {
+  document.getElementById('startScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  renderQuestion();
+  startTimer();
+}
+
+// ═══════════════════════════════════════════════════
+// RENDER QUESTION
+// ═══════════════════════════════════════════════════
+function renderQuestion() {
+  const q   = questions[currentQ];
+  const pct = ((currentQ + 1) / questions.length) * 100;
+
+  document.getElementById('sectionLabel').textContent  = q.sectionLabel;
+  document.getElementById('progressCount').textContent = (currentQ + 1) + ' / ' + questions.length;
+  document.getElementById('progressBar').style.width   = pct + '%';
+
+  const pill = document.getElementById('sectionPill');
+  pill.textContent = q.sectionName;
+  pill.className   = 'section-pill ' + q.section;
+
+  document.getElementById('questionNumber').textContent = 'Question ' + (currentQ + 1);
+  document.getElementById('questionText').textContent   = q.text;
+
+  const list = document.getElementById('optionsList');
+  list.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn' + (answers[currentQ] === i ? ' selected' : '');
+    btn.innerHTML = `<div class="option-letter">${opt.letter}</div><span>${opt.text}</span>`;
+    btn.onclick = () => selectOption(i);
+    list.appendChild(btn);
+  });
+
+  document.getElementById('prevBtn').disabled = (currentQ === 0);
+  document.getElementById('nextBtn').disabled = (answers[currentQ] === null);
+  document.getElementById('nextBtn').textContent =
+    (currentQ === questions.length - 1) ? 'See My Results →' : 'Next →';
+}
+
+// ═══════════════════════════════════════════════════
+// SELECT OPTION
+// ═══════════════════════════════════════════════════
+function selectOption(idx) {
+  answers[currentQ] = idx;
+  document.querySelectorAll('.option-btn').forEach((btn, i) => {
+    btn.classList.toggle('selected', i === idx);
+  });
+  document.getElementById('nextBtn').disabled = false;
+}
+
+// ═══════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════
+function nextQuestion() {
+  if (currentQ < questions.length - 1) {
+    currentQ++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function prevQuestion() {
+  if (currentQ > 0) {
+    currentQ--;
+    renderQuestion();
+  }
+}
+
+// ═══════════════════════════════════════════════════
+// RESULTS
+// ═══════════════════════════════════════════════════
+function showResults() {
+  clearInterval(timer);
+
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('resultsScreen').classList.remove('hidden');
+
+  // Calculate scores
+  let nis2Score = 0, isoScore = 0;
+  questions.forEach((q, i) => {
+    const ansIdx = answers[i] !== null ? answers[i] : 3; // default worst if unanswered
+    const pts = q.options[ansIdx].score;
+    if (q.section === 'nis2') nis2Score += pts;
+    else isoScore += pts;
+  });
+  const totalScore = nis2Score + isoScore;
+  const nis2Pct    = Math.round((nis2Score / 40) * 100);
+  const isoPct     = Math.round((isoScore  / 40) * 100);
+  const totalPct   = Math.round((totalScore / 80) * 100);
+
+  // Determine risk level
+  let riskLevel, riskColor, riskBg, riskIcon, riskTitle, riskDesc;
+
+  if (totalScore >= 65) {
+    riskLevel = 'LOW RISK'; riskIcon = '✅';
+    riskColor = '#1b5e20'; riskBg = '#e8f5e9';
+    riskTitle = 'Strong Foundation — Fine-Tune for Full Compliance';
+    riskDesc  = 'Your organisation demonstrates a mature cybersecurity posture with solid NIS 2 and ISO 27001 alignment. Focus on closing remaining gaps and maintaining your controls through continuous improvement and formal certification.';
+  } else if (totalScore >= 52) {
+    riskLevel = 'MODERATE RISK'; riskIcon = '⚠️';
+    riskColor = '#e65100'; riskBg = '#fff3e0';
+    riskTitle = 'Meaningful Gaps — Structured Programme Needed';
+    riskDesc  = 'Your organisation has a reasonable baseline but has notable gaps that could expose you to regulatory risk under NIS 2 or failure in an ISO 27001 audit. A structured remediation programme is recommended within the next 6 months.';
+  } else if (totalScore >= 36) {
+    riskLevel = 'HIGH RISK'; riskIcon = '🔶';
+    riskColor = '#bf360c'; riskBg = '#fbe9e7';
+    riskTitle = 'Significant Gaps — Urgent Action Required';
+    riskDesc  = 'Your organisation has significant cybersecurity and compliance gaps. NIS 2 non-compliance can result in fines up to €10M or 2% of global turnover. Immediate action to build a compliance programme is strongly recommended.';
+  } else {
+    riskLevel = 'CRITICAL RISK'; riskIcon = '🚨';
+    riskColor = '#7f0000'; riskBg = '#ffebee';
+    riskTitle = 'Critical Exposure — Immediate Intervention Needed';
+    riskDesc  = 'Your organisation has critical gaps across both NIS 2 and ISO 27001 requirements. Without urgent action, you face significant regulatory penalties, reputational risk, and heightened exposure to cyber threats. Prioritise a compliance programme immediately.';
+  }
+
+  // ── Results header ──
+  document.getElementById('resultsHeader').innerHTML = `
+    <div class="results-icon" style="background:${riskBg};">${riskIcon}</div>
+    <h2>Your Compliance Readiness Score: ${totalPct}%</h2>
+    <p>Based on your responses, here is your benchmarked compliance posture across NIS 2 and ISO 27001.</p>
+  `;
+
+  // ── Score grid ──
+  document.getElementById('scoreGrid').innerHTML = `
+    <div class="score-card">
+      <div class="score-val" style="color:${getScoreColor(nis2Pct)}">${nis2Pct}%</div>
+      <div class="score-max">${nis2Score} / 40 pts</div>
+      <div class="score-label" style="color:var(--nis2)">⚡ NIS 2</div>
+      <div class="score-bar-wrap"><div class="score-bar-inner" style="width:${nis2Pct}%;background:var(--nis2)"></div></div>
+    </div>
+    <div class="score-card total-card">
+      <div class="score-val" style="color:${getScoreColor(totalPct)}">${totalPct}%</div>
+      <div class="score-max">${totalScore} / 80 pts</div>
+      <div class="score-label" style="color:var(--accent2)">Overall Score</div>
+      <div class="score-bar-wrap"><div class="score-bar-inner" style="width:${totalPct}%;background:var(--accent2)"></div></div>
+    </div>
+    <div class="score-card">
+      <div class="score-val" style="color:${getScoreColor(isoPct)}">${isoPct}%</div>
+      <div class="score-max">${isoScore} / 40 pts</div>
+      <div class="score-label" style="color:var(--iso)">🔒 ISO 27001</div>
+      <div class="score-bar-wrap"><div class="score-bar-inner" style="width:${isoPct}%;background:var(--iso)"></div></div>
+    </div>
+  `;
+
+  // ── Risk banner ──
+  document.getElementById('riskBanner').innerHTML = `
+    <div class="risk-banner" style="background:${riskBg}; border-left:5px solid ${riskColor}">
+      <div class="risk-icon-big">${riskIcon}</div>
+      <div class="risk-text">
+        <h3 style="color:${riskColor}">${riskLevel}: ${riskTitle}</h3>
+        <p style="color:${riskColor}">${riskDesc}</p>
+      </div>
+    </div>
+  `;
+
+  // ── Gap findings ──
+  const gaps = identifyGaps(answers);
+  let gapHTML = '<div class="gap-section"><h3>🔍 Key Gaps Identified</h3><div class="gap-list">';
+  gaps.forEach(g => {
+    gapHTML += `<div class="gap-item" style="border-color:${g.color}">${g.text}</div>`;
+  });
+  gapHTML += '</div></div>';
+  document.getElementById('gapSection').innerHTML = gapHTML;
+}
+
+function getScoreColor(pct) {
+  if (pct >= 80) return '#2e7d32';
+  if (pct >= 60) return '#e65100';
+  if (pct >= 40) return '#bf360c';
+  return '#7f0000';
+}
+
+function identifyGaps(answers) {
+  const gaps = [];
+  const gapDefs = [
+    { q: 0,  threshold: 2, color: '#1e88e5', text: 'NIS 2 Scope Clarity: Your organisation has not fully assessed whether it falls under the NIS 2 Directive as an Essential or Important Entity — this is the foundational first step.' },
+    { q: 1,  threshold: 2, color: '#1e88e5', text: 'Risk Management Framework: No structured cybersecurity risk management process aligned to NIS 2 Article 21 requirements. This is a mandatory obligation.' },
+    { q: 2,  threshold: 2, color: '#1e88e5', text: 'Incident Reporting: No defined process for the 24-hour early warning and 72-hour notification to national CSIRT/authorities as required by NIS 2 Article 23.' },
+    { q: 3,  threshold: 2, color: '#1e88e5', text: 'Supply Chain Risk: Third-party and supply chain cybersecurity risks are not formally assessed — a key NIS 2 requirement and growing attack vector.' },
+    { q: 4,  threshold: 2, color: '#1e88e5', text: 'Board Accountability: Senior management is not formally engaged in cybersecurity governance — NIS 2 introduces personal liability for executives.' },
+    { q: 5,  threshold: 2, color: '#1e88e5', text: 'Business Continuity: No tested BC/DR plan covering cyber scenarios — a mandatory element under NIS 2 and ISO 27001 Annex A.' },
+    { q: 6,  threshold: 2, color: '#1e88e5', text: 'MFA Enforcement: Multi-Factor Authentication is not enforced across your organisation — a critical control for preventing credential-based attacks.' },
+    { q: 7,  threshold: 2, color: '#1e88e5', text: 'Vulnerability Management: No structured program to identify, prioritise, and remediate vulnerabilities — leaving systems exposed to known attack paths.' },
+    { q: 8,  threshold: 2, color: '#1e88e5', text: 'Encryption Controls: No organisation-wide encryption policy — sensitive data at rest and in transit may be unprotected.' },
+    { q: 9,  threshold: 2, color: '#1e88e5', text: 'Security Awareness: Cybersecurity training is not systematic — employees remain the most targeted attack vector through phishing and social engineering.' },
+    { q: 10, threshold: 2, color: '#00897b', text: 'ISMS: No formal Information Security Management System — the core requirement for ISO 27001 certification.' },
+    { q: 11, threshold: 2, color: '#00897b', text: 'Risk Assessment: No documented risk assessment process — ISO 27001 Clause 6.1 requires this as a foundation for all security decisions.' },
+    { q: 12, threshold: 2, color: '#00897b', text: 'Asset Management: No asset inventory or classification scheme — you cannot protect what you cannot see.' },
+    { q: 13, threshold: 2, color: '#00897b', text: 'Access Control: Weak access management practices increase the risk of insider threats and privilege abuse.' },
+    { q: 14, threshold: 2, color: '#00897b', text: 'Supplier Security: No contractual security requirements for suppliers — a major gap under ISO 27001 Annex A.5.19–A.5.22 and NIS 2.' },
+    { q: 15, threshold: 2, color: '#00897b', text: 'Security Monitoring: No continuous monitoring or threat detection — threats can persist undetected for months without a SOC/SIEM.' },
+    { q: 16, threshold: 2, color: '#00897b', text: 'Internal Audits: No internal audit programme — a mandatory ISO 27001 Clause 9.2 requirement for maintaining ISMS effectiveness.' },
+    { q: 17, threshold: 2, color: '#00897b', text: 'Physical Security: Physical security of IT assets is not formally addressed — a requirement under ISO 27001 Annex A.7.' },
+    { q: 18, threshold: 2, color: '#00897b', text: 'Incident Management: No documented or tested incident response plan — increases both impact duration and regulatory exposure during a breach.' },
+    { q: 19, threshold: 2, color: '#00897b', text: 'Security Policies: Absent or outdated information security policies — the cornerstone of any ISMS and a baseline NIS 2 requirement.' }
+  ];
+
+  gapDefs.forEach(def => {
+    const ansIdx = answers[def.q];
+    if (ansIdx !== null) {
+      const score = questions[def.q].options[ansIdx].score;
+      if (score <= def.threshold) {
+        gaps.push({ text: def.text, color: def.color });
+      }
+    }
+  });
+
+  // Cap at 7 most critical
+  return gaps.slice(0, 7);
+}
+
+// ═══════════════════════════════════════════════════
+// CTA + RETAKE
+// ═══════════════════════════════════════════════════
+function handleCTA() {
+  alert('Thank you for completing the assessment!\n\nIn a live deployment, this button would open your consultation booking page (Calendly, HubSpot, etc.) and optionally submit the quiz scores as a lead to your CRM.\n\n→ Replace this alert with your booking URL.');
+}
+
+function retakeQuiz() {
+  clearInterval(timer);
+  currentQ  = 0;
+  answers   = new Array(questions.length).fill(null);
+  timeLeft  = 300;
+  document.getElementById('resultsScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  renderQuestion();
+  startTimer();
+}
+</script>
+</body>
+</html>
